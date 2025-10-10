@@ -23,9 +23,16 @@ const areas = [
 // Generate 50 tags distributed across floors
 export const mockTags: Tag[] = Array.from({ length: 50 }, (_, i) => {
   let floor: number;
-  if (i < 5) floor = 1; // Basement: 5 tags
-  else if (i < 20) floor = 2; // Ground Floor: 15 tags
-  else floor = Math.floor((i - 20) / 4) + 3; // Floors 3-10: ~4 tags each
+  if (i < 5) floor = 1; // Basement: 5 tags (0-4)
+  else if (i < 20) floor = 2; // Ground Floor: 15 tags (5-19)
+  else if (i < 24) floor = 3; // Floor 1: 4 tags (20-23)
+  else if (i < 28) floor = 4; // Floor 2: 4 tags (24-27)
+  else if (i < 32) floor = 5; // Floor 3: 4 tags (28-31)
+  else if (i < 36) floor = 6; // Floor 4: 4 tags (32-35)
+  else if (i < 40) floor = 7; // Floor 5: 4 tags (36-39)
+  else if (i < 44) floor = 8; // Floor 6: 4 tags (40-43)
+  else if (i < 48) floor = 9; // Floor 7: 4 tags (44-47)
+  else floor = 10; // Floor 8: 2 tags (48-49)
 
   return {
     tag_mac: `C300003583${(0xEA + i).toString(16).toUpperCase()}`,
