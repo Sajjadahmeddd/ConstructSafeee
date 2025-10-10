@@ -20,7 +20,11 @@ const ActiveTagsPanel = ({ tags, onTrackTag }: ActiveTagsPanelProps) => {
       </CardHeader>
       <CardContent className="space-y-3">
         {tags.map((tag) => (
-          <div key={tag.tag_mac} className="bg-secondary rounded-lg p-3 space-y-2 transition-all hover:bg-secondary/80">
+          <div 
+            key={tag.tag_mac} 
+            className="bg-secondary rounded-lg p-3 space-y-2 transition-all hover:bg-secondary/80 cursor-pointer"
+            onClick={() => onTrackTag(tag)}
+          >
             <div className="flex items-start justify-between">
               <div className="flex-1">
                 <p className="font-semibold text-foreground">{tag.name}</p>
@@ -40,13 +44,6 @@ const ActiveTagsPanel = ({ tags, onTrackTag }: ActiveTagsPanelProps) => {
                 <span>{new Date(tag.last_seen).toLocaleTimeString()}</span>
               </div>
             )}
-            <Button 
-              size="sm" 
-              className="w-full bg-primary text-primary-foreground hover:bg-primary/90"
-              onClick={() => onTrackTag(tag)}
-            >
-              Track Movement
-            </Button>
           </div>
         ))}
       </CardContent>

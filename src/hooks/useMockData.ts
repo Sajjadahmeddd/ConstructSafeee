@@ -1,67 +1,81 @@
-import { Tag, HistoryPoint } from "@/types";
+import { Tag, HistoryPoint, LocationSample } from "@/types";
 
-// Mock active tags
-export const mockTags: Tag[] = [
-  {
-    tag_mac: "C300003583EA",
-    name: "John Smith",
-    area: "Manager Office",
-    floor: 2,
-    status: "active",
-    last_seen: new Date().toISOString(),
-    x: 0.5,
-    y: 0.5,
-  },
-  {
-    tag_mac: "C300003583EB",
-    name: "Sarah Johnson",
-    area: "Construction Zone A",
-    floor: 5,
-    status: "active",
-    last_seen: new Date().toISOString(),
-    x: 0.3,
-    y: 0.7,
-  },
-  {
-    tag_mac: "C300003583EC",
-    name: "Mike Davis",
-    area: "Equipment Storage",
-    floor: 1,
-    status: "active",
-    last_seen: new Date().toISOString(),
-    x: 0.8,
-    y: 0.4,
-  },
+const names = [
+  "John Smith", "Sarah Johnson", "Mike Davis", "Emma Wilson", "James Brown",
+  "Olivia Taylor", "William Anderson", "Sophia Martinez", "Benjamin Garcia", "Isabella Rodriguez",
+  "Lucas Hernandez", "Mia Lopez", "Alexander Gonzalez", "Charlotte Wilson", "Ethan Moore",
+  "Amelia Jackson", "Daniel Martin", "Harper Lee", "Matthew White", "Evelyn Harris",
+  "David Thompson", "Abigail Clark", "Joseph Lewis", "Emily Robinson", "Andrew Walker",
+  "Elizabeth Hall", "Ryan Allen", "Sofia Young", "Christopher King", "Avery Wright",
+  "Joshua Lopez", "Ella Hill", "Nicholas Scott", "Scarlett Green", "Jacob Adams",
+  "Grace Baker", "Logan Nelson", "Chloe Carter", "Samuel Mitchell", "Zoey Roberts",
+  "Nathan Turner", "Lily Phillips", "Caleb Campbell", "Hannah Parker", "Isaac Evans",
+  "Nora Edwards", "Gabriel Collins", "Layla Stewart", "Owen Sanchez", "Penelope Morris"
 ];
 
-// Generate mock history data for tracking
-export const generateMockHistory = (
+const areas = [
+  "Manager Office", "Working Area", "Construction Zone A", "Construction Zone B",
+  "Equipment Storage", "Reception", "Store Room 1", "Store Room 2",
+  "Dining Area", "Production Room", "Assembly Line", "Quality Control",
+  "Maintenance Area", "Security Office", "Conference Room"
+];
+
+// Generate 50 tags distributed across floors
+export const mockTags: Tag[] = Array.from({ length: 50 }, (_, i) => {
+  let floor: number;
+  if (i < 5) floor = 1; // Basement: 5 tags
+  else if (i < 20) floor = 2; // Ground Floor: 15 tags
+  else floor = Math.floor((i - 20) / 4) + 3; // Floors 3-10: ~4 tags each
+
+  return {
+    tag_mac: `C300003583${(0xEA + i).toString(16).toUpperCase()}`,
+    name: names[i],
+    area: areas[Math.floor(Math.random() * areas.length)],
+    floor,
+    status: "active",
+    last_seen: new Date(Date.now() - Math.random() * 300000).toISOString(),
+    x: -25 + Math.random() * 50,
+    y: -12 + Math.random() * 24,
+  };
+});
+
+// Generate mock location samples for history view
+export const generateMockLocationSamples = (
   tag_mac: string,
   floor: number,
-  fromDate: string,
-  toDate: string
-): HistoryPoint[] => {
-  const points: HistoryPoint[] = [];
-  const startDate = new Date(fromDate);
-  const numPoints = 50;
+  limit: number = 210
+): LocationSample[] => {
+  const samples: LocationSample[] = [];
+  const now = new Date();
   
-  // Create a path that moves around the floor
-  for (let i = 0; i < numPoints; i++) {
-    const t = i / numPoints;
-    const timestamp = new Date(startDate.getTime() + i * 60000); // 1 minute intervals
+  for (let i = 0; i < limit; i++) {
+    const timestamp = new Date(now.getTime() - i * 1000); // 1 second intervals backwards
+    const areaIndex = Math.floor(Math.random() * 3);
+    const area = areaIndex === 0 ? "Working Area" : areaIndex === 1 ? "Manager Office" : "Production Room";
     
-    // Create a figure-8 pattern
-    const x = 0.5 + 0.3 * Math.sin(t * Math.PI * 4);
-    const y = 0.5 + 0.3 * Math.sin(t * Math.PI * 2);
-    
-    points.push({
-      ts: timestamp.toISOString(),
-      x: Math.max(0.1, Math.min(0.9, x)),
-      y: Math.max(0.1, Math.min(0.9, y)),
-      area: i % 3 === 0 ? "Zone A" : i % 3 === 1 ? "Zone B" : "Zone C",
-      floor,
+    samples.push({
+      timestamp: timestamp.toISOString(),
+      area,
+      x: -25 + Math.random() * 50,
+      y: -12 + Math.random() * 24,
     });
   }
   
-  return points;
+  return samples;
+};
+
+// Generate area visit summary
+export const generateAreaVisitSummary = (tag_mac: string) => {
+  const areas = [
+    { name: "Reception", visits: 0, duration: 0, lastVisit: null },
+    { name: "Store Room 1", visits: 0, duration: 0, lastVisit: null },
+    { name: "Store Room 2", visits: 0, duration: 0, lastVisit: null },
+    { name: "Manager Office", visits: 21, duration: 6915.5, lastVisit: "4:34:34 PM" },
+    { name: "Working Area 1", visits: 0, duration: 0, lastVisit: null },
+    { name: "Working Area 2", visits: 0, duration: 0, lastVisit: null },
+    { name: "Dining Area", visits: 0, duration: 0, lastVisit: null },
+    { name: "Production Room", visits: 2, duration: 658.8, lastVisit: "4:34:34 PM" },
+  ];
+  
+  return areas;
 };
