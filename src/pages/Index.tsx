@@ -6,6 +6,7 @@ import ActiveTagsPanel from "@/components/ActiveTagsPanel";
 import HistoryDetailModal from "@/components/HistoryDetailModal";
 import { Tag } from "@/types";
 import { mockTags } from "@/hooks/useMockData";
+import floorPlanImage from "@/assets/floor-plan.png";
 
 const Index = () => {
   const [selectedFloor, setSelectedFloor] = useState(2);
@@ -13,9 +14,9 @@ const Index = () => {
   const [historyModalOpen, setHistoryModalOpen] = useState(false);
   const [selectedTag, setSelectedTag] = useState<Tag | undefined>();
 
-  // Mock floor plan images - in production, these would come from API
+  // Floor plan image for all floors
   const getFloorImageUrl = (floor: number) => {
-    return `https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800&h=600&fit=crop`;
+    return floorPlanImage;
   };
 
   const handleViewHistory = (tag: Tag) => {
