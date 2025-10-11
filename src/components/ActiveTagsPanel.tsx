@@ -9,6 +9,13 @@ interface ActiveTagsPanelProps {
   onTrackTag: (tag: Tag) => void;
 }
 
+// Map numeric floor id to human-readable label consistent with selector
+const formatFloor = (floor: number) => {
+  if (floor === 1) return "Basement";
+  if (floor === 2) return "Ground Floor";
+  return `Floor ${floor - 2}`;
+};
+
 const ActiveTagsPanel = ({ tags, onTrackTag }: ActiveTagsPanelProps) => {
   return (
     <Card className="h-full bg-card border-border">
@@ -36,7 +43,7 @@ const ActiveTagsPanel = ({ tags, onTrackTag }: ActiveTagsPanelProps) => {
             </div>
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
               <MapPin className="h-3 w-3" />
-              <span>{tag.area} - Floor {tag.floor}</span>
+              <span>{tag.area} - {formatFloor(tag.floor)}</span>
             </div>
             {tag.last_seen && (
               <div className="flex items-center gap-2 text-xs text-muted-foreground">
