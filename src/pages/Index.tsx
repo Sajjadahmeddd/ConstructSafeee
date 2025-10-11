@@ -2,6 +2,7 @@ import { useState } from "react";
 import Header from "@/components/Header";
 import Scene from "@/components/3d/Scene";
 import FloorInfo from "@/components/FloorInfo";
+import FloorSelector from "@/components/FloorSelector";
 import ActiveTagsPanel from "@/components/ActiveTagsPanel";
 import HistoryDetailModal from "@/components/HistoryDetailModal";
 import { Tag } from "@/types";
@@ -12,7 +13,7 @@ const Index = () => {
   const [tags] = useState<Tag[]>(mockTags);
   const [historyModalOpen, setHistoryModalOpen] = useState(false);
   const [selectedTag, setSelectedTag] = useState<Tag | undefined>();
-  const { selectedFloor } = useBuildingStore();
+  const { selectedFloor, setSelectedFloor } = useBuildingStore();
 
   const handleViewHistory = (tag: Tag) => {
     setSelectedTag(tag);
@@ -29,13 +30,12 @@ const Index = () => {
           <Scene />
           <FloorInfo />
           
-          {/* Controls Info */}
-          <div className="absolute bottom-6 left-6 bg-card/90 backdrop-blur-sm p-3 rounded-lg border border-primary/20 z-10">
-            <div className="text-xs text-muted-foreground space-y-1">
-              <div>🖱️ <span className="font-medium">Left Click + Drag</span>: Rotate</div>
-              <div>🔍 <span className="font-medium">Scroll</span>: Zoom</div>
-              <div>👆 <span className="font-medium">Click Floor</span>: Select</div>
-            </div>
+          {/* Floor Selector Dropdown */}
+          <div className="absolute top-6 right-6 z-10">
+            <FloorSelector 
+              selectedFloor={selectedFloor || 2} 
+              onFloorChange={setSelectedFloor} 
+            />
           </div>
         </div>
 
