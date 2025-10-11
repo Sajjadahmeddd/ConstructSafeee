@@ -1,6 +1,7 @@
+import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tag } from "@/types";
 import { MapPin, Clock } from "lucide-react";
 
@@ -17,6 +18,9 @@ const formatFloor = (floor: number) => {
 };
 
 const ActiveTagsPanel = ({ tags, onTrackTag }: ActiveTagsPanelProps) => {
+  const [selectedTagMac, setSelectedTagMac] = useState<string>(tags[0]?.tag_mac || "");
+  const selectedTag = tags.find(tag => tag.tag_mac === selectedTagMac);
+
   return (
     <Card className="h-full bg-card border-border">
       <CardHeader>
@@ -25,34 +29,46 @@ const ActiveTagsPanel = ({ tags, onTrackTag }: ActiveTagsPanelProps) => {
           Active Tags
         </CardTitle>
       </CardHeader>
-      <CardContent className="space-y-3">
-        {tags.map((tag) => (
+      <CardContent className="space-y-4">
+        <Select value={selectedTagMac} onValueChange={setSelectedTagMac}>
+          <SelectTrigger className="w-full">
+            <SelectValue placeholder="Select a tag" />
+          </SelectTrigger>
+          <SelectContent className="bg-popover z-50">
+            {tags.map((tag) => (
+              <SelectItem key={tag.tag_mac} value={tag.tag_mac}>
+                {tag.name}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+
+        {selectedTag && (
           <div 
-            key={tag.tag_mac} 
-            className="bg-secondary rounded-lg p-3 space-y-2 transition-all hover:bg-secondary/80 cursor-pointer"
-            onClick={() => onTrackTag(tag)}
+            className="bg-secondary rounded-lg p-4 space-y-3 transition-all hover:bg-secondary/80 cursor-pointer"
+            onClick={() => onTrackTag(selectedTag)}
           >
             <div className="flex items-start justify-between">
               <div className="flex-1">
-                <p className="font-semibold text-foreground">{tag.name}</p>
-                <p className="text-xs text-muted-foreground font-mono">{tag.tag_mac}</p>
+                <p className="font-semibold text-lg text-foreground">{selectedTag.name}</p>
+                <p className="text-xs text-muted-foreground font-mono mt-1">{selectedTag.tag_mac}</p>
               </div>
-              <Badge variant={tag.status === 'active' ? 'default' : 'secondary'} className="ml-2">
-                {tag.status || 'active'}
+              <Badge variant={selectedTag.status === 'active' ? 'default' : 'secondary'} className="ml-2">
+                {selectedTag.status || 'active'}
               </Badge>
             </div>
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
-              <MapPin className="h-3 w-3" />
-              <span>{tag.area} - {formatFloor(tag.floor)}</span>
+              <MapPin className="h-4 w-4" />
+              <span>{selectedTag.area} - {formatFloor(selectedTag.floor)}</span>
             </div>
-            {tag.last_seen && (
-              <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                <Clock className="h-3 w-3" />
-                <span>{new Date(tag.last_seen).toLocaleTimeString()}</span>
+            {selectedTag.last_seen && (
+              <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                <Clock className="h-4 w-4" />
+                <span>{new Date(selectedTag.last_seen).toLocaleTimeString()}</span>
               </div>
             )}
           </div>
-        ))}
+        )}
       </CardContent>
     </Card>
   );
