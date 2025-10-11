@@ -1,5 +1,7 @@
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Layers } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Layers, Map, Building2 } from "lucide-react";
+import { useBuildingStore } from "@/stores/buildingStore";
 
 interface FloorSelectorProps {
   selectedFloor: number;
@@ -20,10 +22,27 @@ const FLOORS = [
 ];
 
 const FloorSelector = ({ selectedFloor, onFloorChange }: FloorSelectorProps) => {
+  const { viewMode, switchToFloorView, switchTo3DView, isTransitioning } = useBuildingStore();
+
+  const handleFloorChange = (val: string) => {
+    const floor = parseInt(val);
+    onFloorChange(floor);
+  };
+
+  const handleViewFloorPlan = () => {
+    if (selectedFloor) {
+      switchToFloorView(selectedFloor);
+    }
+  };
+
   return (
     <div className="flex items-center gap-3">
       <Layers className="h-5 w-5 text-muted-foreground" />
-      <Select value={selectedFloor.toString()} onValueChange={(val) => onFloorChange(parseInt(val))}>
+      <Select 
+        value={selectedFloor.toString()} 
+        onValueChange={handleFloorChange}
+        disabled={isTransitioning}
+      >
         <SelectTrigger className="w-48 bg-secondary border-border">
           <SelectValue placeholder="Select floor" />
         </SelectTrigger>
@@ -35,6 +54,32 @@ const FloorSelector = ({ selectedFloor, onFloorChange }: FloorSelectorProps) => 
           ))}
         </SelectContent>
       </Select>
+      
+      {viewMode === '3D_FULL' && selectedFloor && (
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={handleViewFloorPlan}
+          disabled={isTransitioning}
+          className="flex items-center gap-2 bg-secondary hover:bg-secondary/80"
+        >
+          <Map className="w-4 h-4" />
+          View Floor Plan
+        </Button>
+      )}
+      
+      {viewMode === '2D_FLOOR' && (
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={switchTo3DView}
+          disabled={isTransitioning}
+          className="flex items-center gap-2 bg-secondary hover:bg-secondary/80"
+        >
+          <Building2 className="w-4 h-4" />
+          3D View
+        </Button>
+      )}
     </div>
   );
 };

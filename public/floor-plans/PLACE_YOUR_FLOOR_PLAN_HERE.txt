@@ -1,0 +1,9 @@
+# This is a placeholder for your floor plan PNG image
+# 
+# TO USE YOUR FLOOR PLAN:
+# 1. Delete this file
+# 2. Save your PNG image as "floor-plan.png" in this same folder
+# 3. The system will automatically use your image
+#
+# Your image should be saved as:
+# public/floor-plans/floor-plan.png

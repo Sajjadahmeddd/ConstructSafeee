@@ -1,19 +1,24 @@
 import { useState } from "react";
 import Header from "@/components/Header";
-import Scene from "@/components/3d/Scene";
+import ViewSwitchContainer from "@/components/ViewSwitchContainer";
 import FloorInfo from "@/components/FloorInfo";
 import FloorSelector from "@/components/FloorSelector";
 import ActiveTagsPanel from "@/components/ActiveTagsPanel";
 import HistoryDetailModal from "@/components/HistoryDetailModal";
+import KeyboardShortcuts from "@/components/KeyboardShortcuts";
 import { Tag } from "@/types";
 import { mockTags } from "@/hooks/useMockData";
 import { useBuildingStore } from "@/stores/buildingStore";
+import { useKeyboardNavigation } from "@/hooks/useKeyboardNavigation";
 
 const Index = () => {
   const [tags] = useState<Tag[]>(mockTags);
   const [historyModalOpen, setHistoryModalOpen] = useState(false);
   const [selectedTag, setSelectedTag] = useState<Tag | undefined>();
-  const { selectedFloor, setSelectedFloor } = useBuildingStore();
+  const { selectedFloor, setSelectedFloor, viewMode } = useBuildingStore();
+  
+  // Enable keyboard navigation
+  useKeyboardNavigation();
 
   const handleViewHistory = (tag: Tag) => {
     setSelectedTag(tag);
@@ -25,18 +30,20 @@ const Index = () => {
       <Header />
       
       <div className="relative h-[calc(100vh-80px)] flex">
-        {/* 3D Building View */}
+        {/* Main View Area with Dynamic Switching */}
         <div className="flex-1 relative">
-          <Scene />
-          <FloorInfo />
-          
-          {/* Floor Selector Dropdown */}
-          <div className="absolute top-6 right-6 z-10">
-            <FloorSelector 
-              selectedFloor={selectedFloor || 2} 
-              onFloorChange={setSelectedFloor} 
-            />
-          </div>
+          <ViewSwitchContainer>
+            {/* Floor Info - Only show in 3D view */}
+            {viewMode === '3D_FULL' && <FloorInfo />}
+            
+            {/* Floor Selector - Always visible */}
+            <div className="absolute top-6 right-6 z-30">
+              <FloorSelector 
+                selectedFloor={selectedFloor || 2} 
+                onFloorChange={setSelectedFloor} 
+              />
+            </div>
+          </ViewSwitchContainer>
         </div>
 
         {/* Active Tags Panel - Right Side */}

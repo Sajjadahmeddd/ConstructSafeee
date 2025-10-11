@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Floor Plan Image Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 { color: #333; }
+        .instructions {
+            background: #e3f2fd;
+            padding: 20px;
+            border-left: 4px solid #2196f3;
+            margin: 20px 0;
+        }
+        .path {
+            background: #f5f5f5;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: monospace;
+            margin: 10px 0;
+        }
+        img {
+            max-width: 100%;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        .status {
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .success { background: #c8e6c9; border-left: 4px solid #4caf50; }
+        .error { background: #ffcdd2; border-left: 4px solid #f44336; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏢 Floor Plan Image Setup</h1>
+        
+        <div class="instructions">
+            <h3>📁 Required File Location:</h3>
+            <div class="path">E:\EIT TRY 2\trackspace-mapper\public\floor-plans\floor-plan.png</div>
+        </div>
+
+        <h3>Steps to Add Your Image:</h3>
+        <ol>
+            <li>Save your floor plan PNG image from your downloads or wherever it is</li>
+            <li>Copy it to the path shown above</li>
+            <li>Make sure the filename is exactly: <code>floor-plan.png</code></li>
+            <li>Refresh this page to verify</li>
+        </ol>
+
+        <div id="status" class="status"></div>
+
+        <h3>Image Preview:</h3>
+        <img id="floorPlan" src="/floor-plans/floor-plan.png" alt="Floor Plan" 
+             onerror="handleError()" onload="handleSuccess()">
+    </div>
+
+    <script>
+        function handleSuccess() {
+            document.getElementById('status').className = 'status success';
+            document.getElementById('status').innerHTML = '✅ SUCCESS! Your floor plan image is loaded correctly!';
+        }
+
+        function handleError() {
+            document.getElementById('status').className = 'status error';
+            document.getElementById('status').innerHTML = 
+                '❌ Image not found. Please copy your floor-plan.png to the location shown above.';
+            document.getElementById('floorPlan').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
