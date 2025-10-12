@@ -1,39 +1,33 @@
-import { Card } from "@/components/ui/card";
-import { useState } from "react";
+import constructionFloorPlan from "@/assets/construction-floor-plan.png";
 
 interface SimpleFloorPlanProps {
   floor: number;
 }
 
 const SimpleFloorPlan = ({ floor }: SimpleFloorPlanProps) => {
-  const [imageSrc, setImageSrc] = useState("/floor-plans/floor-plan.png");
-  const [imageError, setImageError] = useState(false);
-
   const getFloorName = (floorNumber: number) => {
     const names = {
-      1: "Ground Floor",
-      2: "First Floor",
-      3: "Second Floor", 
-      4: "Third Floor"
+      1: "Basement",
+      2: "Ground Floor",
+      3: "Floor 1", 
+      4: "Floor 2",
+      5: "Floor 3",
+      6: "Floor 4",
+      7: "Floor 5",
+      8: "Floor 6",
+      9: "Floor 7",
+      10: "Floor 8"
     };
     return names[floorNumber as keyof typeof names] || `Floor ${floorNumber}`;
   };
 
-  const handleImageError = () => {
-    if (!imageError) {
-      console.log('PNG not found, switching to SVG fallback');
-      setImageSrc("/floor-plans/realistic-floor-plan.svg");
-      setImageError(true);
-    }
-  };
-
   return (
-    <div className="w-full h-full flex items-center justify-center bg-white overflow-hidden">
+    <div className="w-full h-full flex items-center justify-center bg-background overflow-hidden">
       <img
-        src={imageSrc}
+        src={constructionFloorPlan}
         alt={`${getFloorName(floor)} Plan`}
         className="max-w-full max-h-full w-auto h-auto object-contain"
-        onError={handleImageError}
+        style={{ imageRendering: 'auto' }}
       />
     </div>
   );

@@ -1,5 +1,7 @@
 import { useBuildingStore } from '@/stores/buildingStore';
 import { Card } from './ui/card';
+import { Button } from './ui/button';
+import { Map } from 'lucide-react';
 
 const FLOOR_NAMES: Record<number, string> = {
   1: "Basement",
@@ -15,23 +17,41 @@ const FLOOR_NAMES: Record<number, string> = {
 };
 
 const FloorInfo = () => {
-  const { selectedFloor, hoveredFloor } = useBuildingStore();
+  const { selectedFloor, hoveredFloor, switchToFloorView } = useBuildingStore();
   const displayFloor = hoveredFloor || selectedFloor;
 
   if (!displayFloor) return null;
 
+  const handleViewFloorPlan = () => {
+    if (selectedFloor) {
+      switchToFloorView(selectedFloor);
+    }
+  };
+
   return (
     <Card className="absolute top-6 left-6 p-4 bg-card/90 backdrop-blur-sm border-primary/20 z-10">
-      <div className="space-y-2">
+      <div className="space-y-3">
         <div className="text-sm text-muted-foreground">
           {hoveredFloor ? 'Hovering' : 'Selected'}
         </div>
         <div className="text-2xl font-bold text-primary">
           {FLOOR_NAMES[displayFloor]}
         </div>
-        <div className="text-xs text-muted-foreground">
-          Click to view employee tags
-        </div>
+        {selectedFloor && !hoveredFloor && (
+          <Button 
+            onClick={handleViewFloorPlan}
+            size="sm"
+            className="w-full"
+          >
+            <Map className="w-4 h-4 mr-2" />
+            View Floor Plan
+          </Button>
+        )}
+        {!selectedFloor && (
+          <div className="text-xs text-muted-foreground">
+            Click to select floor
+          </div>
+        )}
       </div>
     </Card>
   );
