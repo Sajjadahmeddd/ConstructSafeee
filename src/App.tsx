@@ -6,7 +6,6 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import HardHatDetection from "./pages/HardHatDetection";
 import FallDetection from "./pages/FallDetection";
-import FireDetection from "./pages/FireDetection";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -21,7 +20,6 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/hard-hat-detection" element={<HardHatDetection />} />
           <Route path="/fall-detection" element={<FallDetection />} />
-          <Route path="/fire-detection" element={<FireDetection />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

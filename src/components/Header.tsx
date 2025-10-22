@@ -1,4 +1,4 @@
-import { Building2, HardHat, UserX, Flame } from "lucide-react";
+import { Building2, HardHat, UserX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useNavigate, useLocation } from "react-router-dom";
 
@@ -46,15 +46,6 @@ const Header = () => {
           >
             <UserX className="h-4 w-4" />
             Fall Detection
-          </Button>
-          
-          <Button
-            variant={location.pathname === "/fire-detection" ? "default" : "outline"}
-            onClick={() => navigate("/fire-detection")}
-            className="flex items-center gap-2"
-          >
-            <Flame className="h-4 w-4" />
-            Fire Detection
           </Button>
         </div>
       </div>
